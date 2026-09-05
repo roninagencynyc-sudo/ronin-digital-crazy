@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RONIN DIGITAL — Websites That Move Markets</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050b16;--bg2:#0a1726;--surface:#0e2440;--cream:#f5efdf;--muted:#9fb2c6;--gold:#C8A96E;
+--law:#5b8def;--plumb:#38bdf8;--spa:#e5b76d;--hvac:#2dd4bf;--tree:#4ade80;--pink:#f472b6;--purple:#a78bfa}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.serif{font-family:Georgia,'Times New Roman',serif}
+
+/* ===== CURSOR ===== */
+#cursor{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor.grow{width:40px;height:40px;background:var(--pink)}
+@media(hover:none){#cursor{display:none}}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:10000}
+#loader .logo{font-size:3rem;font-weight:800;letter-spacing:-2px}
+#loader .logo span{color:var(--gold)}
+#loader .bar{position:absolute;bottom:0;left:0;height:3px;background:var(--gold);width:0}
+#loader.hide{opacity:0;pointer-events:none;transition:opacity .6s}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;mix-blend-mode:difference;color:#fff}
+nav .brand{font-weight:800;font-size:1.1rem;letter-spacing:1px}
+nav .brand em{font-style:normal;color:var(--gold)}
+nav .menu{display:flex;gap:1.5rem}
+nav a{color:#fff;text-decoration:none;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;opacity:.8;transition:.2s}
+nav a:hover{opacity:1;color:var(--gold)}
+nav .go{background:var(--gold);color:var(--bg);padding:.4rem 1rem;border-radius:100px;font-weight:700;opacity:1}
+
+/* ===== HERO ===== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:2rem}
+#hero .stars{position:absolute;inset:0}
+#particles{margin:0 auto 2rem}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;transition:transform .1s}
+#orb1{width:40vw;height:40vw;background:var(--law);top:-10%;left:-10%}
+#orb2{width:30vw;height:30vw;background:var(--spa);bottom:-10%;right:-5%}
+#orb3{width:20vw;height:20vw;background:var(--pink);bottom:20%;left:30%;opacity:.3}
+.hero-eyebrow{font-size:.7rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;opacity:0;transform:translateY(20px);transition:all .8s ease;}
+.hero-eyebrow.in{opacity:1;transform:none}
+#hero h1{font-size:clamp(2.6rem,9vw,7rem);font-weight:800;line-height:.95;letter-spacing:-3px;opacity:0;transform:translateY(30px);transition:all .9s ease .2s}
+#hero h1.in{opacity:1;transform:none}
+#hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple),var(--law));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%;animation:gradflow 6s linear infinite}
+@keyframes gradflow{0%{background-position:0%}100%{background-position:300%}}
+.hero-sub{max-width:640px;margin:.8rem auto 2rem;font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);line-height:1.5;opacity:0;transform:translateY(20px);transition:all .8s ease .5s}
+.hero-sub.in{opacity:1;transform:none}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all .8s ease .8s}
+.hero-cta.in{opacity:1;transform:none}
+.btn{text-decoration:none;padding:.8rem 1.6rem;border-radius:100px;font-weight:700;font-size:.9rem;transition:.2s;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(200,169,110,.4)}
+.btn-ghost{border:1px solid var(--muted);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;opacity:.5}
+.scroll-hint::after{content:'';display:block;width:1px;height:40px;background:var(--gold);margin:0.5rem auto 0;animation:scrollPulse 2s infinite}
+@keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:top}}
+
+/* ===== BUBBLE (dirtverse-style) ===== */
+#bubble{margin:4rem auto;max-width:1200px;padding:0 2rem}
+#bubble h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:2rem}
+#bubble h2 span{color:var(--gold)}
+.bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;perspective:1200px}
+.bub{background:var(--surface);border:1px solid rgba(200,169,110,.15);border-radius:20px;padding:1.4rem;cursor:pointer;transition:all .4s cubic-bezier(.34,1.56,.64,1);opacity:0;transform:translateY(40px) scale(.92);position:relative;overflow:hidden;min-height:160px}
+.bub::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--ac,var(--gold)),transparent 60%);opacity:.12;transition:.3s}
+.bub.appear{opacity:1;transform:none}
+.bub:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 50px rgba(200,169,110,.2)}
+.bub .b-num{font-size:1rem;font-weight:800;margin-bottom:.3rem;letter-spacing:1px}
+.bub h3{font-size:1.5rem;font-weight:800;letter-spacing:-1px;margin-bottom:.3rem}
+.bub p{font-size:.85rem;color:var(--muted);line-height:1.4}
+.bub[data-a=law]{--ac:var(--law)}.bub[data-a=plumb]{--ac:var(--plumb)}.bub[data-a=spa]{--ac:var(--spa)}.bub[data-a=hvac]{--ac:var(--hvac)}.bub[data-a=tree]{--ac:var(--tree)}.bub[data-a=gold]{--ac:var(--gold)}.bub[data-a=pink]{--ac:var(--pink)}
+.bub:nth-child(1){transition-delay:.05s}.bub:nth-child(2){transition-delay:.15s}.bub:nth-child(3){transition-delay:.25s}.bub:nth-child(4){transition-delay:.35s}.bub:nth-child(5){transition-delay:.45s}.bub:nth-child(6){transition-delay:.55s}.bub:nth-child(7){transition-delay:.65s}.bub:nth-child(8){transition-delay:.75s}
+
+/* ===== NICHES ===== */
+#niches{max-width:1200px;margin:4rem auto;padding:0 2rem}
+#niches h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:.5rem}
+#niches .tag{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.7rem;margin-bottom:2rem}
+.nic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.nic{position:relative;border-radius:24px;overflow:hidden;min-height:420px;cursor:pointer;transition:all .4s cubic-bezier(.34,1.56,.64,1);opacity:0;transform:translateY(40px)}
+.nic.appear{opacity:1;transform:none}
+.nic:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.nic .bg-grad{position:absolute;inset:0;transition:transform .5s}
+.nic:hover .bg-grad{transform:scale(1.05)}
+.nic .inner{position:absolute;inset:0;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,transparent 20%,rgba(5,11,22,.9))}
+.nic .stat{font-size:2rem;font-weight:800;letter-spacing:-1px}
+.nic h3{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;margin:.2rem 0}
+.nic p{font-size:.8rem;color:var(--muted);line-height:1.4;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.nic:hover p,.nic.open p{max-height:80px}
+.nic-label{position:absolute;top:1rem;left:1.2rem;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.nic-arrow{position:absolute;top:1rem;right:1.2rem;font-size:1.3rem;transition:transform .3s}
+.nic:hover .nic-arrow{transform:translate(4px,-4px)}
+.nic:nth-child(1){transition-delay:.1s}.nic:nth-child(2){transition-delay:.2s}.nic:nth-child(3){transition-delay:.3s}.nic:nth-child(4){transition-delay:.4s}.nic:nth-child(5){transition-delay:.5s}
+/* niche gradients */
+.nL{background:linear-gradient(135deg,#1a2a56,#0d1b3d)}.nP{background:linear-gradient(135deg,#0e4a63,#062a3a)}.nS{background:linear-gradient(135deg,#4a3520,#2a1d10)}.nH{background:linear-gradient(135deg,#0e4a44,#062a28)}.nT{background:linear-gradient(135deg,#14532d,#072a15)}
+
+/* ===== MARQUEE ===== */
+#marquee{overflow:hidden;padding:2rem 0;border-top:1px solid rgba(200,169,110,.1);border-bottom:1px solid rgba(200,169,110,.1)}
+.mq-track{display:flex;gap:3rem;white-space:nowrap;animation:mq 25s linear infinite;width:max-content}
+.mq-track span{font-size:clamp(2rem,5vw,4rem);font-weight:800;color:transparent;-webkit-text-stroke:1px var(--muted);opacity:.4}
+.mq-track span:nth-child(even){-webkit-text-stroke:1px var(--gold)}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== PROCESS ===== */
+#process{max-width:1100px;margin:5rem auto;padding:0 2rem}
+#process h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:3rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;counter-reset:step}
+.step{position:relative;padding:2rem 1.5rem;border-radius:16px;background:var(--surface);border:1px solid rgba(200,169,110,.1);opacity:0;transform:translateY(30px);transition:.6s}
+.step.appear{opacity:1;transform:none}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:2.5rem;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--gold);display:block;margin-bottom:1rem}
+.step h3{font-size:1.2rem;font-weight:800;margin-bottom:.4rem}
+.step p{font-size:.85rem;color:var(--muted);line-height:1.5}
+.step:nth-child(1){transition-delay:.1s}.step:nth-child(2){transition-delay:.2s}.step:nth-child(3){transition-delay:.3s}.step:nth-child(4){transition-delay:.4s}
+
+/* ===== STATS ===== */
+#stats{max-width:1100px;margin:5rem auto;padding:0 2rem;text-align:center}
+#stats h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;margin-bottom:3rem}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem}
+.stat{opacity:0;transform:translateY(30px);transition:.6s}
+.stat.appear{opacity:1;transform:none}
+.stat .num{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:-2px}
+.stat .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.stat:nth-child(1){transition-delay:.1s}.stat:nth-child(2){transition-delay:.2s}.stat:nth-child(3){transition-delay:.3s}.stat:nth-child(4){transition-delay:.4s}
+
+/* ===== CTA ===== */
+#cta{position:relative;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:3rem 2rem}
+#cta .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4}
+#cta h2{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;letter-spacing:-2px;line-height:1}
+#cta h2 .typing{color:var(--gold)}
+.caret{display:inline-block;width:3px;background:var(--gold);animation:blink 1s infinite;margin-left:2px}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.cta-num{margin-top:2rem;font-size:2rem;font-weight:800}
+.cta-num a{color:var(--gold);text-decoration:none}
+
+/* ===== PRELOADER DONE / REVEAL UTILITY ===== */
+.reveal{opacity:1 !important;transform:none !important}
+
+footer{text-align:center;padding:3rem 1rem;font-size:.75rem;color:var(--muted);border-top:1px solid rgba(200,169,110,.1)}
+footer a{color:var(--gold);text-decoration:none}
+
+@media(max-width:768px){
+  nav .menu{display:none}
+  .bubbles{grid-template-columns:1fr 1fr}
+  .bub{min-height:130px}
+}
+@media(max-width:520px){.bubbles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="loader"><div class="logo serif">RONIN<span>®</span></div><div class="bar" id="loadbar"></div></div>
+
+<nav>
+  <div class="brand serif">RONIN<em>DIGITAL</em></div>
+  <div class="menu">
+    <a href="#niches">Niches</a>
+    <a href="#process">Process</a>
+    <a href="#stats">Proof</a>
+    <a href="#cta" class="go">Book a call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-orb" id="orb1"></div><div class="hero-orb" id="orb2"></div><div class="hero-orb" id="orb3"></div>
+  <div style="position:relative;z-index:2">
+    <canvas id="particles" width="600" height="400"></canvas>
+    <p class="hero-eyebrow" id="he">NYC · AI Lead Systems</p>
+    <h1 id="hh" class="serif">Websites that<br>move <span class="grad">markets.</span></h1>
+    <p class="hero-sub" id="hs">We don't pitch proposals. We pitch <strong style="color:var(--gold)">live sites</strong> — rebuilt, deployed, and closing with an AI voice agent on speakerphone. AI that runs your business. You run your life.</p>
+    <div class="hero-cta" id="hc">
+      <a class="btn btn-gold" href="#cta">SEE YOUR NICHE ↓</a>
+      <a class="btn btn-ghost" href="tel:3476809647">(347) 680-9647</a>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- BUBBLES -->
+<section id="bubble">
+  <h2 class="serif">The <span>Ronin System</span></h2>
+  <div class="bubbles">
+    <div class="bub" data-a="gold"><div class="b-num">●</div><h3>Hive Mind</h3><p>One shared brain across every agent. Every call, lead, and preference remembered. Nothing gets lost.</p></div>
+    <div class="bub" data-a="pink"><div class="b-num">●</div><h3>Agent Swarms</h3><p>Teams of AI agents — outreach, qualify, close, operations — working together automatically.</p></div>
+    <div class="bub" data-a="law"><div class="b-num">●</div><h3>Lead Capture</h3><p>AI receptionist answers 24/7. Every missed call becomes a booked consultation.</p></div>
+    <div class="bub" data-a="hvac"><div class="b-num">●</div><h3>Follow-Up</h3><p>Response in seconds, not hours. Forms, texts, callbacks — all instant.</p></div>
+    <div class="bub" data-a="tree"><div class="b-num">●</div><h3>Review Loop</h3><p>Every happy client becomes a 5-star review. Automatically requested.</p></div>
+    <div class="bub" data-a="spa"><div class="b-num">●</div><h3>Premium Sites</h3><p>Scroll-driven, dark-luxe builds that make competitors look 10 years old.</p></div>
+    <div class="bub" data-a="plumb"><div class="b-num">●</div><h3>Voice Closer</h3><p>An AI closer on speakerphone that answers every objection and books the appointment.</p></div>
+    <div class="bub" data-a="gold"><div class="b-num">●</div><h3>Gamma Proposals</h3><p>Beautiful, branded proposals auto-generated in seconds. Close faster.</p></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div id="marquee"><div class="mq-track" id="mqt">
+  <span>LEAD CAPTURE</span><span>AI RECEPTIONIST</span><span>VOICE CLOSER</span><span>AGENT SWARMS</span><span>HIVE MIND</span><span>PREMIUM SITES</span><span>REVIEW LOOP</span><span>24/7</span>
+  <span>LEAD CAPTURE</span><span>AI RECEPTIONIST</span><span>VOICE CLOSER</span><span>AGENT SWARMS</span><span>HIVE MIND</span><span>PREMIUM SITES</span><span>REVIEW LOOP</span><span>24/7</span>
+</div></div>
+
+<!-- NICHES -->
+<section id="niches">
+  <p class="tag">▼ Pick a niche — this is what we build</p>
+  <h2 class="serif">Your business, <span style="color:var(--gold)">modernized.</span></h2>
+  <div class="nic-grid">
+    <div class="nic nL" data-t="Law Firm" data-stat="$120K+" data-l="RECOVERED / YR"><div class="nic-label">Law Firm</div><div class="nic-arrow">↗</div><div class="inner"><div class="stat">$120K+</div><h3>Every missed call is a lost case.</h3><p>AI intake that screens conflicts, books consults, and never misses a plaintiff. For solo attorneys to small firms.</p></div></div>
+    <div class="nic nP" data-t="Plumber" data-stat="24/7" data-l="CALL ANSWER"><div class="nic-label">Plumber</div><div class="nic-arrow">↗</div><div class="inner"><div class="stat">24/7</div><h3>Leads leak. We plug the holes.</h3><p>Emergency calls answered instantly, quotes followed up in seconds, and every service call books itself.</p></div></div>
+    <div class="nic nS" data-t="Med Spa" data-stat="30s" data-l="TO BOOKED CONSULT"><div class="nic-label">Med Spa</div><div class="nic-arrow">↗</div><div class="inner"><div class="stat">30s</div><h3>First impressions. Booked.</h3><p>Premium scheduling, instant consult booking, and a presence that matches your results.</p></div></div>
+    <div class="nic nH" data-t="HVAC" data-stat="98%" data-l="CALL ANSWER RATE"><div class="nic-label">HVAC</div><div class="nic-arrow">↗</div><div class="inner"><div class="stat">98%</div><h3>Warm calls. Cool customers.</h3><p>Seasonal spikes handled without a flooded desk. Every estimate request captured and nurtured.</p></div></div>
+    <div class="nic nT" data-t="Tree Service" data-stat="60s" data-l="TO QUOTE REQUEST"><div class="nic-label">Tree Service</div><div class="nic-arrow">↗</div><div class="inner"><div class="stat">60s</div><h3>Never miss a quote request.</h3><p>Emergency tree calls answered fast, jobs scheduled, and follow-ups that close the deal.</p></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <h2 class="serif">How we <span style="color:var(--gold)">work.</span></h2>
+  <div class="steps">
+    <div class="step"><h3>You drop a URL</h3><p>Your website, your Google listing, your competitor — anything you want beaten.</p></div>
+    <div class="step"><h3>We rebuild it</h3><p>AI scrapes your full presence, then builds a premium dark-luxe site. Live in hours.</p></div>
+    <div class="step"><h3>We deploy it</h3><p>Zero-dependency, content-visible, works everywhere. We pitch live sites, never proposals.</p></div>
+    <div class="step"><h3>AI closes the deal</h3><p>A voice closer calls you on speakerphone in front of the prospect and books the appointment.</p></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <h2 class="serif">The <span style="color:var(--gold)">numbers.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num" data-count="120">0</div><div class="lbl">k+ recovered/yr</div></div>
+    <div class="stat"><div class="num" data-count="98">0</div><div class="lbl">% call answer</div></div>
+    <div class="stat"><div class="num" data-count="16">0</div><div class="lbl">niches served</div></div>
+    <div class="stat"><div class="num" data-count="628">0</div><div class="lbl">k prospects mapped</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="orb" style="width:40vmin;height:40vmin;background:var(--gold);top:10%;left:15%"></div>
+  <div class="orb" style="width:30vmin;height:30vmin;background:var(--purple);bottom:10%;right:20%"></div>
+  <div style="position:relative;z-index:2;width:100%;max-width:800px">
+    <p class="hero-eyebrow" id="ctap">Ready when you are</p>
+    <h2 class="serif"><span class="typing" id="type"></span><span class="caret"></span></h2>
+    <div class="cta-num"><a href="tel:3476809647">(347) 680-9647</a></div>
+    <p style="color:var(--muted);margin-top:1rem;font-size:.9rem">Free 15-min audit. No pitch. Just numbers.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 RONIN DIGITAL · NYC · AI Lead Systems · <a href="tel:3476809647">(347) 680-9647</a> · <a href="mailto:hello@ronindigitalagency.com">hello@ronindigitalagency.com</a></p>
+</footer>
+
+<script>
+// ======= CONTENT VISIBLE BY DEFAULT — JS is enhancement only =======
+// If JS fails/blocks, everything above still shows. The .in/.appear states
+// are added by JS; base content is opacity 1 except for the explicitly-hidden
+// animated hero which is revealed by loading this script.
+
+document.addEventListener('DOMContentLoaded', function(){
+
+  // --- CURSOR ---
+  var cur=document.getElementById('cursor');
+  if(window.matchMedia('(hover:hover)').matches){
+    document.addEventListener('mousemove',function(e){cur.style.left=e.pageX+'px';cur.style.top=e.pageY+'px'});
+    document.querySelectorAll('.bub,.nic,.btn').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cur.classList.add('grow')});
+      el.addEventListener('mouseleave',function(){cur.classList.remove('grow')});
+    });
+  }
+
+  // --- LOADER ---
+  var lb=document.getElementById('loadbar'),ld=document.getElementById('loader'),w=0;
+  var li=setInterval(function(){w+=Math.random()*15;if(w>100){w=100;clearInterval(li);
+    ld.classList.add('hide');setTimeout(function(){ld.style.display='none'},700);
+    // reveal hero
+    document.getElementById('he').classList.add('in');
+    document.getElementById('hh').classList.add('in');
+    document.getElementById('hs').classList.add('in');
+    document.getElementById('hc').classList.add('in');
+  }lb.style.width=w+'%'},90);
+
+  // --- STARS ---
+  (function(){var c=document.getElementById('stars'),n=80,frag='';for(var i=0;i<n;i++){var s=Math.random()*2;frag+='<div style="position:absolute;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;background:#fff;border-radius:50%;opacity:'+(Math.random()*.7+.2)+';box-shadow:0 0 6px rgba(255,255,255,.5)"></div>'}c.innerHTML=frag})();
+
+  // --- PARTICLES ---
+  (function(){
+    var c=document.getElementById('particles'),ctx=c.getContext('2d');
+    var W=c.width,H=c.height,ps=[];
+    function r(){
+      W=Math.min(c.parentElement.offsetWidth,900);c.width=W;
+      ps=[];for(var i=0;i<40;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,r:Math.random()*2+1});
+    }r();window.addEventListener('resize',r);
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ps.forEach(function(p){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(200,169,110,'+(Math.random()*.3+.1)+')';ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }draw();
+  })();
+
+  // --- PARALLAX ORBS ---
+  var orb1=document.getElementById('orb1'),orb2=document.getElementById('orb2'),orb3=document.getElementById('orb3');
+  window.addEventListener('mousemove',function(e){
+    var x=(e.clientX/window.innerWidth-.5),y=(e.clientY/window.innerHeight-.5);
+    orb1.style.transform='translate('+(-x*40)+'px,'+(-y*30)+'px)';
+    orb2.style.transform='translate('+(x*30)+'px,'+(y*20)+'px)';
+    orb3.style.transform='translate('+(-x*20)+'px,'+(-y*25)+'px)';
+  });
+
+  // --- INTERSECTION OBSERVER — reveals ===========
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('appear');io.unobserve(e.target)}
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.bub,.nic,.step,.stat').forEach(function(el){io.observe(el)});
+
+  // --- MARQUEE duplicate ensure smooth loop ---
+  var mq=document.getElementById('mqt');
+  (function(){var c=mq.innerHTML;mq.innerHTML+=c})();
+
+  // --- NICHE CLICK: brief shake/spark, count-up ---
+  document.querySelectorAll('.nic').forEach(function(nic){
+    nic.addEventListener('click',function(){
+      nic.classList.add('open');
+      // count up the stat
+      var stat=nic.querySelector('.stat'),target=parseInt(stat.dataset.count||nic.dataset.statNum||'0',10);
+      stat.innerHTML=nic.dataset.stat; // keep the label string
+    });
+  });
+
+  // --- STAT COUNTERS (data-count) ---
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target,target=parseInt(el.getAttribute('data-count'),10),t=0;
+        var iv=setInterval(function(){
+          t+=Math.ceil(target/40);if(t>=target){t=target;clearInterval(iv)}
+          el.textContent=t+(target>=120?'K':'');
+        },30);
+        cio.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+  // --- TYPING CTA ---
+  (function(){
+    var el=document.getElementById('type');
+    var phrases=['Talk to your AI receptionist.','See your niche live.','Stop losing calls. NOW.','Plug the leaks.','Book the consult.'];
+    var pi=0,ci=0,del=false;
+    function tick(){
+      var p=phrases[pi];
+      el.textContent=del?p.slice(0,ci--):p.slice(0,ci++);
+      if(!del&&ci==p.length){del=true;setTimeout(tick,1800);return}
+      if(del&&ci==0){del=false;pi=(pi+1)%phrases.length}
+      setTimeout(tick,del?40:70);
+    }
+    new IntersectionObserver(function(es){if(es[0].isIntersecting){tick();this.disconnect()}},{threshold:.5}).observe(document.getElementById('cta'));
+  })();
+});
+</script>
+</body>
+</html>
